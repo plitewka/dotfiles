@@ -31,7 +31,6 @@
 (tool-bar-mode -1)
 (menu-bar-mode -1)
 (scroll-bar-mode -1)
-(setq default-frame-alist '((undecorated . t)))
 
 ; Fonts
 (set-frame-font "Noto Sans Mono" nil t)
@@ -42,6 +41,7 @@
 (setq display-line-numbers-type 'relative)
 
 (setq inhibit-startup-screen t)
+(electric-pair-mode 1)
 
 ; LSP
 (use-package lsp-mode
@@ -114,20 +114,7 @@
 
 ; Reduce the number of times the bell rings
 ; Turn off the bell for the listed functions.
-(setq ring-bell-function
-      (lambda ()
-        (unless (memq this-command
-                      '(isearch-abort
-                        abort-recursive-edit
-                        exit-minibuffer
-                        keyboard-quit
-                        previous-line
-                        next-line
-                        scroll-down
-                        scroll-up
-                        cua-scroll-down
-                        cua-scroll-up))
-          (ding))))
+(setq ring-bell-function 'ignore)
 
 ; ORG
 (use-package org-present)
@@ -167,6 +154,7 @@
     (setq projectile-keymap-prefix (kbd "C-c p"))
     )
 (use-package projectile-ripgrep)
+(projectile-mode 1)
 
 ; Vterm
 (use-package vterm
