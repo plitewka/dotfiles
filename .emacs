@@ -43,6 +43,16 @@
 (setq inhibit-startup-screen t)
 (electric-pair-mode 1)
 
+(make-directory "~/.emacs_backups/" t)
+(make-directory "~/.emacs_autosave/" t)
+(setq auto-save-file-name-transforms '((".*" "~/.emacs_autosave/" t)))
+(setq backup-directory-alist '(("." . "~/.emacs_backups/")))
+(setq backup-by-copying t)
+
+(setq sentence-end-double-space nil)
+
+(setq show-trailing-whitespace t)
+
 ; LSP
 (use-package lsp-mode
     :bind-keymap ("C-c l" . lsp-command-map)
@@ -112,8 +122,7 @@
 (global-set-key (kbd "C-\"")        'mc/skip-to-next-like-this)
 (global-set-key (kbd "C-:")         'mc/skip-to-previous-like-this)
 
-; Reduce the number of times the bell rings
-; Turn off the bell for the listed functions.
+; Silence
 (setq ring-bell-function 'ignore)
 
 ; ORG
